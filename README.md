@@ -27,7 +27,7 @@ Add the dependency to your Maven project:
 ```xml
 <dependency>
     <groupId>run.bareflow</groupId>
-    <artifactId>bareflow-resolver-filesystem</artifactId>
+    <artifactId>bareflow-plugin-resolver-filesystem</artifactId>
     <version>1.0.0</version>
 </dependency>
 ```
@@ -59,7 +59,7 @@ flows/
 ## 🧩 Usage Example
 
 ```Java
-import run.bareflow.runtime.resolver.filesystem.FileSystemFlowDefinitionResolver;
+import run.bareflow.plugin.resolver.filesystem.FileSystemFlowDefinitionResolver;
 import run.bareflow.runtime.parser.FlowYamlParser;
 import run.bareflow.runtime.executor.FlowExecutor;
 import run.bareflow.runtime.invoker.DefaultStepInvoker;
