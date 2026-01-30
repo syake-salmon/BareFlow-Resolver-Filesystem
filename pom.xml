@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <!-- ===== Project Metadata ===== -->
+    <groupId>run.bareflow</groupId>
+    <artifactId>bareflow-plugin-resolver-filesystem</artifactId>
+    <version>1.0.0</version>
+    <name>BareFlow Plugin: Filesystem Resolver</name>
+    <description>Filesystem-based FlowDefinitionResolver plugin for BareFlow</description>
+    <url>https://github.com/syake-salmon/BareFlow-Resolver-Filesystem</url>
+    <!-- ===== License ===== -->
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+        </license>
+    </licenses>
+    <!-- ===== SCM (GitHub) ===== -->
+    <scm>
+        <url>https://github.com/syake-salmon/BareFlow-Resolver-Filesystem</url>
+        <connection>scm:git:https://github.com/syake-salmon/BareFlow-Resolver-Filesystem.git</connection>
+        <developerConnection>scm:git:https://github.com/syake-salmon/BareFlow-Resolver-Filesystem.git</developerConnection>
+        <tag>HEAD</tag>
+    </scm>
+    <!-- ===== Properties ===== -->
+    <properties>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+        <project.build.sourceEncoding>${encoding}</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>${encoding}</project.reporting.outputEncoding>
+        <encoding>UTF-8</encoding>
+        <java.version>17</java.version>
+        <bareflow.version>1.0.0</bareflow.version>
+    </properties>
+    <dependencies>
+        <!-- BareFlow Core -->
+        <dependency>
+            <groupId>run.bareflow</groupId>
+            <artifactId>bareflow-core</artifactId>
+            <version>${bareflow.version}</version>
+        </dependency>
+        <!-- BareFlow Runtime -->
+        <dependency>
+            <groupId>run.bareflow</groupId>
+            <artifactId>bareflow-runtime</artifactId>
+            <version>${bareflow.version}</version>
+        </dependency>
+        <!-- YAML parser -->
+        <dependency>
+            <groupId>org.yaml</groupId>
+            <artifactId>snakeyaml</artifactId>
+            <version>2.2</version>
+        </dependency>
+    </dependencies>
+</project>
