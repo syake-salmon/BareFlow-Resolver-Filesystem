@@ -3,165 +3,33 @@
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <!-- ===== Project Metadata ===== -->
-    <groupId>run.bareflow</groupId>
-    <artifactId>bareflow-plugin-resolver-filesystem</artifactId>
-    <version>1.0.0</version>
-    <name>BareFlow Plugin: Filesystem Resolver</name>
-    <description>Filesystem-based FlowDefinitionResolver plugin for BareFlow</description>
-    <url>https://github.com/syake-salmon/BareFlow-Resolver-Filesystem</url>
-    <developers>
-        <developer>
-            <name>syake-salmon</name>
-            <email>syakeapps@icloud.com</email>
-            <organization>syakeApps</organization>
-            <organizationUrl>https://syake-salmon.github.io/</organizationUrl>
-        </developer>
-    </developers>
-    <!-- ===== License ===== -->
-    <licenses>
-        <license>
-            <name>MIT License</name>
-            <url>https://opensource.org/licenses/MIT</url>
-        </license>
-    </licenses>
-    <!-- ===== SCM (GitHub) ===== -->
-    <scm>
-        <url>https://github.com/syake-salmon/BareFlow-Resolver-Filesystem</url>
-        <connection>scm:git:https://github.com/syake-salmon/BareFlow-Resolver-Filesystem.git</connection>
-        <developerConnection>scm:git:https://github.com/syake-salmon/BareFlow-Resolver-Filesystem.git</developerConnection>
-        <tag>HEAD</tag>
-    </scm>
-    <!-- ===== Properties ===== -->
-    <properties>
-        <maven.compiler.source>${java.version}</maven.compiler.source>
-        <maven.compiler.target>${java.version}</maven.compiler.target>
-        <project.build.sourceEncoding>${encoding}</project.build.sourceEncoding>
-        <project.reporting.outputEncoding>${encoding}</project.reporting.outputEncoding>
-        <encoding>UTF-8</encoding>
-        <java.version>17</java.version>
-        <bareflow.version>1.0.0</bareflow.version>
-    </properties>
+    <!-- ===== Parent ===== -->
+    <parent>
+        <groupId>run.bareflow</groupId>
+        <artifactId>bareflow-plugin-parent</artifactId>
+        <version>1.0.0</version>
+    </parent>
+    <!-- ===== Module Metadata ===== -->
+    <artifactId>bareflow-resolver-filesystem</artifactId>
+    <name>BareFlow Filesystem Resolver</name>
+    <description>BareFlow Filesystem Resolver — Resolves filesystem paths in BareFlow.</description>
+    <packaging>jar</packaging>
+    <!-- ===== Dependencies ===== -->
     <dependencies>
-        <!-- BareFlow Core -->
-        <dependency>
-            <groupId>run.bareflow</groupId>
-            <artifactId>bareflow-core</artifactId>
-            <version>${bareflow.version}</version>
-        </dependency>
         <!-- BareFlow Runtime -->
         <dependency>
             <groupId>run.bareflow</groupId>
             <artifactId>bareflow-runtime</artifactId>
-            <version>${bareflow.version}</version>
-        </dependency>
-        <!-- YAML parser -->
-        <dependency>
-            <groupId>org.yaml</groupId>
-            <artifactId>snakeyaml</artifactId>
-            <version>2.2</version>
         </dependency>
         <!-- JUnit -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-api</artifactId>
-            <version>5.14.2</version>
-            <scope>test</scope>
+            <artifactId>junit-jupiter</artifactId>
+        </dependency>
+        <!-- Mockito -->
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-junit-jupiter</artifactId>
         </dependency>
     </dependencies>
-    <build>
-        <plugins>
-            <!-- ===== Clean ===== -->
-            <!-- ===== Validate ===== -->
-            <!-- ===== Compile ===== -->
-            <!-- ===== Test ===== -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.5.4</version>
-            </plugin>
-            <!-- ===== Package ===== -->
-            <plugin>
-                <artifactId>maven-source-plugin</artifactId>
-                <version>3.4.0</version>
-                <executions>
-                    <execution>
-                        <id>attach-sources</id>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>jar</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-            <plugin>
-                <artifactId>maven-javadoc-plugin</artifactId>
-                <version>3.12.0</version>
-                <configuration>
-                    <additionalOptions>
-                        <additionalOption>-Xdoclint:none</additionalOption>
-                    </additionalOptions>
-                </configuration>
-                <executions>
-                    <execution>
-                        <id>attach-javadocs</id>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>jar</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-            <!-- ===== Integration-Test ===== -->
-            <!-- ===== Verify ===== -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-gpg-plugin</artifactId>
-                <version>3.1.0</version>
-                <executions>
-                    <execution>
-                        <id>sign-artifacts</id>
-                        <phase>verify</phase>
-                        <goals>
-                            <goal>sign</goal>
-                        </goals>
-                        <configuration>
-                            <bestPractices>true</bestPractices>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-            <!-- ===== Install ===== -->
-            <!-- ===== Deploy ===== -->
-            <plugin>
-                <groupId>org.sonatype.central</groupId>
-                <artifactId>central-publishing-maven-plugin</artifactId>
-                <version>0.10.0</version>
-                <extensions>true</extensions>
-                <configuration>
-                    <publishingServerId>central</publishingServerId>
-                </configuration>
-            </plugin>
-            <!-- ===== Site ===== -->
-            <plugin>
-                <groupId>org.jacoco</groupId>
-                <artifactId>jacoco-maven-plugin</artifactId>
-                <version>0.8.14</version>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>prepare-agent</goal>
-                        </goals>
-                    </execution>
-                    <execution>
-                        <id>report</id>
-                        <phase>test</phase>
-                        <goals>
-                            <goal>report</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-        </plugins>
-    </build>
 </project>
